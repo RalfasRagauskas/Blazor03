@@ -1,0 +1,28 @@
+﻿@rendermode InteractiveServer
+
+<h3>ColorPicker</h3>
+
+
+<p>  Choose a color for the background!!!! </p>
+
+<button class="btn btn-danger" @onclick="@(() => SelectColor("Red"))">Red</button>
+<button class="btn btn-primary" @onclick="@(() => SelectColor("Blue"))">Blue</button>
+<button class="btn btn-success" @onclick="@(() => SelectColor("Green"))">Green</button>
+<button class="btn btn-light" @onclick="@(() => SelectColor("White"))">White</button>
+
+
+
+
+@code {
+    private string selectedColor = "White";
+
+    [Parameter]
+    public EventCallback<string> ColorChanged { get; set; }
+
+    private async Task SelectColor(string color)
+    {
+        selectedColor = color;
+        await ColorChanged.InvokeAsync(selectedColor);
+
+    }
+ }

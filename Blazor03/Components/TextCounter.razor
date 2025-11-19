@@ -1,0 +1,28 @@
+﻿@rendermode InteractiveServer
+
+<textarea class="form-control"
+          @bind-Value="Description"
+          @bind-Value:event="oninput"
+          rows="5">
+</textarea>
+
+@code {
+    private string description = string.Empty;
+
+    [Parameter]
+    public EventCallback<string> DescriptionChanged { get; set; }
+
+    private string Description
+    {
+        get => description;
+        set
+        {
+            if (description != value)
+            {
+                description = value;
+                _ = DescriptionChanged.InvokeAsync(description);
+            }
+        }
+    }
+}
+

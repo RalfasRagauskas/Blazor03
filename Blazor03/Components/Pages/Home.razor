@@ -1,7 +1,43 @@
-﻿@page "/"
+﻿@rendermode InteractiveServer
+
+@page "/"
 
 <PageTitle>Home</PageTitle>
 
 <h1>Hello, world!</h1>
 
-Welcome to your new app.
+<br />
+<br />
+
+
+<h3>Beskrivelse</h3>
+<TextCounter DescriptionChanged="OnDescriptionChanged"></TextCounter>
+
+<p>Character count: @currentCount</p>
+
+
+<br />
+<br />
+
+
+<ColorPicker ColorChanged="OnColorChanged"></ColorPicker>
+
+<br />
+<br />
+
+@code {
+    private string currentColor = "White";
+
+    private void OnColorChanged(string color)
+    {
+        currentColor = color;
+    }
+
+
+    private int currentCount = 0;
+
+    private void OnDescriptionChanged(string newDescription)
+    {
+        currentCount = newDescription.Length;
+    }
+}
